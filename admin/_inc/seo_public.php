@@ -301,6 +301,16 @@ function seo_render_article_page(array $a): string
 .cn-article-featured{margin:0 0 28px}.cn-article-featured img,.cn-article-figure img{width:100%;height:auto;border-radius:16px;display:block}
 .cn-article-figure{margin:28px 0}.cn-article-figure figcaption{font-size:14px;color:#696867;margin-top:8px;text-align:center}
 .cn-article-dates{font-size:14px;color:#696867;margin:0 0 20px}
+/* Two columns: article ~70% · services CTA ~30%, the CTA stays in view while reading */
+.blog-details-content-wrapper.cn-article-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:48px;align-items:stretch}
+.cn-article-layout .blog-details-content-block,.cn-article-layout .blog-details-sidebar-block,.cn-article-layout .blog-details-top-content-block{max-width:none;width:auto}
+.cn-sidebar-cta{position:sticky;top:96px;margin-top:0;box-shadow:0 12px 32px rgba(11,28,30,.08)}
+.cn-sidebar-cta-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1664BF;margin:0}
+.cn-sidebar-cta .cn-blog-cta-banner-btn{white-space:normal}
+.cn-sidebar-cta-phone{display:block;text-align:center;font-size:15px;font-weight:700;color:#1664BF;text-decoration:none;padding:10px;border:1.5px solid rgba(22,100,191,.3);border-radius:10px}
+.cn-sidebar-cta-phone:hover{background:rgba(22,100,191,.06)}
+.cn-sidebar-cta-note{font-size:13px;color:#696867;margin:0;text-align:center}
+@media screen and (max-width:991px){.blog-details-content-wrapper.cn-article-layout{grid-template-columns:minmax(0,1fr);gap:32px}.cn-sidebar-cta{position:static}}
 </style>
 </head>
 <body>
@@ -327,7 +337,7 @@ function seo_render_article_page(array $a): string
     </section>
     <section class="blog-details-section">
       <div class="container">
-        <div class="blog-details-content-wrapper">
+        <div class="blog-details-content-wrapper cn-article-layout">
           <article class="blog-details-content-block">
             <?php if ($img): ?>
             <figure class="cn-article-featured"><img src="<?= $e($img) ?>" alt="<?= $e($fi['alt'] ?? '') ?>" width="<?= (int) ($fi['width'] ?? 0) ?>" height="<?= (int) ($fi['height'] ?? 0) ?>" fetchpriority="high"></figure>
@@ -338,13 +348,19 @@ function seo_render_article_page(array $a): string
 
             </div>
           </article>
-          <aside class="blog-details-sidebar-block">
-            <div class="blog-details-sidebar-widget cn-sidebar-cta">
-              <div class="text-lg text-weight-semibold">Besoin d'un technicien ?</div>
-              <div class="blog-details-sidebar-divider"></div>
-              <p class="text-sm">Intervention à Nice et dans les Alpes-Maritimes · Devis gratuit</p>
-              <a href="<?= $e($a['offer_path'] ?: '/demande-devis/') ?>" class="cn-btn cn-btn-primary cn-btn-full"><?= $e($a['offer_name'] ?: 'Demander un devis') ?> →</a>
-              <p class="text-sm neutral-color-06"><a href="tel:+33652238164" class="cn-inline-link">+33 6 52 23 81 64</a></p>
+          <aside class="blog-details-sidebar-block" aria-label="Nos services">
+            <div class="cn-blog-cta-banner cn-sidebar-cta">
+              <p class="cn-sidebar-cta-eyebrow">Nos services</p>
+              <p class="cn-blog-cta-title">Besoin d'un technicien ?</p>
+              <p class="cn-blog-cta-banner-text">Entretien, dépannage et réparation de vos équipements de chauffage et de climatisation à Nice et dans les Alpes-Maritimes.</p>
+              <ul class="cn-blog-cta-list">
+                <li>Intervention 7j/7</li>
+                <li>Devis gratuit</li>
+                <li>Techniciens qualifiés</li>
+              </ul>
+              <a href="<?= $e($a['offer_path'] ?: '/services/entretien/') ?>" class="cn-blog-cta-banner-btn"><?= $e($a['offer_name'] ?: 'Entretien & Dépannage') ?> →</a>
+              <a href="tel:+33652238164" class="cn-sidebar-cta-phone">+33 6 52 23 81 64</a>
+              <p class="cn-sidebar-cta-note">Réponse rapide · Sans engagement</p>
             </div>
           </aside>
         </div>
