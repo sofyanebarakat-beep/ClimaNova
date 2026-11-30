@@ -9,3 +9,31 @@
 .clim-final{padding:20px 0 105px}.clim-final-card{display:flex;align-items:center;justify-content:space-between;gap:50px;padding:65px 70px;border-radius:30px;color:#fff;background:linear-gradient(130deg,#145fb5,#0c417d 70%,#08764b)}.clim-final-card>div>span{display:block;margin-bottom:13px;color:#a7e8ca;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.clim-final-card h2{max-width:680px;margin-bottom:12px;color:#fff}.clim-final-card p{margin:0;color:rgba(255,255,255,.72);font-size:17px}.clim-final-actions{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}.clim-final-actions small{color:rgba(255,255,255,.65)}
 @media(max-width:991px){.clim-hero{padding-top:60px}.clim-hero-grid{grid-template-columns:1fr;gap:55px}.clim-hero-copy{max-width:720px}.clim-hero-visual{max-width:670px}.clim-hero-image{aspect-ratio:1.2;border-radius:100px 24px 24px 24px}.clim-logo-strip .container{flex-direction:column;gap:20px}.clim-logos{width:100%;flex-wrap:wrap;justify-content:center}.clim-split,.clim-faq-grid{grid-template-columns:1fr;gap:35px}.clim-section-head{align-items:start;flex-direction:column;gap:20px}.clim-solution-grid{grid-template-columns:1fr 1fr}.clim-solution-card:last-child{grid-column:1/-1}.clim-service-row{gap:40px}.clim-service-image img{height:480px}.clim-process-grid,.clim-why-grid{grid-template-columns:1fr 1fr}.clim-process-grid article:nth-child(2){border-right:0}.clim-process-grid article:nth-child(3),.clim-process-grid article:nth-child(4){border-top:1px solid rgba(255,255,255,.16)}.clim-faq-grid>div:first-child{position:static}.clim-area-card{padding:50px}.clim-final-card{padding:52px;align-items:flex-start;flex-direction:column}.clim-final-actions{align-items:flex-start}}
 @media(max-width:767px){.clim-hero{min-height:0;padding:45px 0 55px}.clim-hero h1{font-size:47px}.clim-hero-lead{font-size:17px}.clim-hero-actions{flex-direction:column;align-items:stretch}.clim-btn{width:100%}.clim-hero-trust{justify-content:space-between}.clim-hero-trust>div{padding:0 12px}.clim-hero-trust span{font-size:10px}.clim-hero-image{border-radius:65px 20px 20px 20px;aspect-ratio:.95}.clim-float-card--rating{left:10px;bottom:16px}.clim-float-card--temp{right:8px;top:18px;padding:10px}.clim-float-card--temp>span{width:43px;height:43px}.clim-logo-strip{overflow:hidden}.clim-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}.clim-logos img{margin:auto}.clim-section{padding:72px 0}.clim-page h2{font-size:38px}.clim-solution-grid{grid-template-columns:1fr}.clim-solution-card:last-child{grid-column:auto}.clim-service-row{grid-template-columns:1fr;margin-bottom:80px}.clim-service-row--reverse .clim-service-image{order:0}.clim-service-image img{height:390px}.clim-check-grid{grid-template-columns:1fr}.clim-process-grid,.clim-why-grid{grid-template-columns:1fr}.clim-process-grid article{padding:29px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.16)!important;border-top:0!important}.clim-process-grid article:last-child{border-bottom:0!important}.clim-process-grid span{margin-bottom:22px}.clim-area-card{grid-template-columns:1fr;padding:38px 25px}.clim-area-mark{width:170px;height:170px;margin:auto}.clim-faq-grid{gap:45px}.clim-final{padding-bottom:72px}.clim-final-card{padding:40px 25px}.clim-final-actions{width:100%}}
+/* SEO sections: prix, contraintes locales, réalisations */
+.clim-hero h1{font-size:clamp(44px,4.6vw,68px)}
+.clim-intro-copy a,.clim-note a,.clim-area-copy a:not(.clim-city-links a),.clim-section-head p a{color:var(--blue);font-weight:600}
+.clim-prices{background:#f5f8fb}
+.clim-table-wrap{overflow-x:auto;border:1px solid #dfe7ee;border-radius:22px;background:#fff}
+.clim-price-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+.clim-price-table th,.clim-price-table td{padding:18px 22px;text-align:left;border-bottom:1px solid #e9eef3}
+.clim-price-table thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#fafcfe}
+.clim-price-table tbody th{font-weight:650;color:var(--ink)}
+.clim-price-table td:nth-child(3){font-weight:700;color:var(--blue-dark);white-space:nowrap}
+.clim-price-table td:nth-child(4){color:#08764b;font-weight:650;white-space:nowrap}
+.clim-price-table tbody tr:last-child>*{border-bottom:0}
+.clim-note{margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.clim-aid-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.clim-aid-grid div{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid #dfe7ee}
+.clim-aid-grid strong{color:var(--blue);font-size:17px}
+.clim-aid-grid span{color:var(--muted);font-size:13px;line-height:1.45}
+.clim-local-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.clim-local-grid article{padding:28px;border-radius:22px;background:var(--ice)}
+.clim-local-grid h3{font-size:20px;margin-bottom:10px}
+.clim-local-grid p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.clim-works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.clim-works-grid figure{margin:0}
+.clim-works-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.clim-works-grid figcaption{margin-top:12px;font-weight:650;color:var(--ink)}
+.clim-area-copy>p+p{margin-top:10px}
+@media(max-width:991px){.clim-aid-grid,.clim-local-grid{grid-template-columns:1fr 1fr}.clim-works-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.clim-hero h1{font-size:40px}.clim-aid-grid,.clim-local-grid,.clim-works-grid{grid-template-columns:1fr}.clim-price-table th,.clim-price-table td{padding:14px 16px}}

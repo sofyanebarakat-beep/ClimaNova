@@ -169,7 +169,7 @@ Hard requirements:
 - article_html starts with H2 content; never include H1, document shell, scripts, styles, FAQ section, or markdown fences.
 - 8–12 H2 sections, valid H2/H3 hierarchy, at least 7 real HTML tables, and 10–15 div.cn-direct-answer blocks.
 - Include a sourced statistics passage when relevant. Do not fabricate facts, ratings, certifications, prices, laws, sources, or URLs.
-- Include natural internal links to ${servicePath(item.service)}, /demande-devis/, two relevant /blog/.../ pages, and /climatisation-nice/ for every climate-related topic.
+- Include natural internal links to ${servicePath(item.service)}, /demande-devis/, two relevant /blog/.../ pages, and /services/climatisation/ for every climate-related topic.
 - Apply the local Nice/Alpes-Maritimes layer even when city is null. If city is present, prioritize that city without inventing another.
 - Meta description max 160 characters.
 - Use semantic HTML only: h2, h3, p, ul, ol, li, table, thead, tbody, tr, th, td, strong, em, a, div.
@@ -224,7 +224,7 @@ function validateModelArticle(article, item) {
   if (/<h1\b/i.test(article.article_html)) throw new Error("article_html must not contain an H1");
   if (!Array.isArray(article.faqs) || article.faqs.length !== 20) throw new Error(`Exactly 20 FAQs are required; got ${Array.isArray(article.faqs) ? article.faqs.length : "non-array"}`);
   if (!article.h1.toLocaleLowerCase("fr").includes(item.primary_keyword.toLocaleLowerCase("fr"))) throw new Error("H1 must contain the primary keyword");
-  if (/climatisation|climatiseur|confort thermique/i.test(`${item.slug} ${item.primary_keyword}`) && !/href=["'](?:https:\/\/climanova-energie\.fr)?\/climatisation-nice\/?["']/i.test(article.arti[...]
+  if (/climatisation|climatiseur|confort thermique/i.test(`${item.slug} ${item.primary_keyword}`) && !/href=["'](?:https:\/\/climanova-energie\.fr)?\/services\/climatisation\/?["']/i.test(article.arti[...]
 }
 
 async function generate(item) {

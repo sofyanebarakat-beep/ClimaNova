@@ -13,7 +13,7 @@ const CLIMATISATION_TOPIC = /(climatisation|climatiseur|clim-reversible|confort-
 const HEADER = '<div data-component="site-header"></div>';
 const FOOTER = '<div data-component="site-footer"></div>';
 const MAIN_SCRIPT = /<script\s+type="module"\s+src="\/js\/core\/main\.js(?:\?[^\"]*)?"\s*><\/script>/i;
-const CLIMATISATION_PILLAR_LINK = /<a\b[^>]*href=["'](?:https:\/\/climanova-energie\.fr)?\/climatisation-nice\/?["'][^>]*>/i;
+const CLIMATISATION_PILLAR_LINK = /<a\b[^>]*href=["'](?:https:\/\/climanova-energie\.fr)?\/services\/climatisation\/?["'][^>]*>/i;
 
 let failed = false;
 
@@ -38,7 +38,7 @@ for (const file of files) {
   }
 
   if (CLIMATISATION_TOPIC.test(file) && !CLIMATISATION_PILLAR_LINK.test(html)) {
-    errors.push("missing contextual link to /climatisation-nice/");
+    errors.push("missing contextual link to /services/climatisation/");
   }
 
   if (errors.length) {
