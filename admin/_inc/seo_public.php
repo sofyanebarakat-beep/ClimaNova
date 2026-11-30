@@ -330,12 +330,13 @@ function seo_render_article_page(array $a): string
 .cn-toc-mobile summary{font-weight:700;cursor:pointer;color:#0b1c1e}
 .cn-toc-mobile .cn-toc-list{margin-top:10px}
 .cn-article-layout h2[id]{scroll-margin-top:100px}
+.cn-mobile-cta{display:none}
 .cn-sidebar-cta-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1664BF;margin:0}
 .cn-sidebar-cta .cn-blog-cta-banner-btn{white-space:normal}
 .cn-sidebar-cta-phone{display:block;text-align:center;font-size:15px;font-weight:700;color:#1664BF;text-decoration:none;padding:10px;border:1.5px solid rgba(22,100,191,.3);border-radius:10px}
 .cn-sidebar-cta-phone:hover{background:rgba(22,100,191,.06)}
 .cn-sidebar-cta-note{font-size:13px;color:#696867;margin:0;text-align:center}
-@media screen and (max-width:991px){.blog-details-content-wrapper.cn-article-layout{grid-template-columns:minmax(0,1fr);gap:32px}.cn-sidebar-sticky{position:static;max-height:none}.cn-toc{display:none}.cn-toc-mobile{display:block}}
+@media screen and (max-width:991px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.cn-mobile-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(11,28,30,.12);backdrop-filter:blur(8px)}.cn-mobile-cta a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}.cn-mobile-cta-main{flex:1 1 auto;min-width:0;background:#1664BF;color:#fff}.cn-mobile-cta-phone{flex:0 0 auto;color:#1664BF;border:1.5px solid rgba(22,100,191,.35);white-space:nowrap}.blog-details-content-wrapper.cn-article-layout{grid-template-columns:minmax(0,1fr);gap:32px}.cn-sidebar-sticky{position:static;max-height:none}.cn-toc{display:none}.cn-toc-mobile{display:block}}
 </style>
 </head>
 <body>
@@ -405,6 +406,10 @@ function seo_render_article_page(array $a): string
   </main>
   <div data-component="site-footer"></div>
 </div>
+<nav class="cn-mobile-cta" aria-label="Contact rapide">
+  <a href="<?= $e($a['offer_path'] ?: '/services/entretien/') ?>" class="cn-mobile-cta-main"><?= $e($a['offer_name'] ?: 'Entretien & Dépannage') ?> →</a>
+  <a href="tel:+33652238164" class="cn-mobile-cta-phone">+33 6 52 23 81 64</a>
+</nav>
 <script type="module" src="/js/core/main.js?v=20261111-3"></script>
 <?php if (count($toc) > 1): ?>
 <script>
