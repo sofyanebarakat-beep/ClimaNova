@@ -260,11 +260,13 @@ function seo_render_article_page(array $a): string
             if ($label !== '') $toc[] = ['id' => $m[1], 'label' => $label];
         }
     }
-    $tocList = static function () use ($toc, $e): string {
-        $out = '<ol class="cn-toc-list">';
-        foreach ($toc as $t) $out .= '<li><a href="#' . $e($t['id']) . '">' . $e($t['label']) . '</a></li>';
-        return $out . '</ol>';
-    };
+    $tocHtml = '';
+    if (count($toc) > 1) {
+        $tocHtml = '<details class="cn-toc" open><summary>Sommaire</summary><nav aria-label="Sommaire"><ol class="cn-toc-list">';
+        foreach ($toc as $t) $tocHtml .= '<li><a href="#' . $e($t['id']) . '">' . $e($t['label']) . '</a></li>';
+        $tocHtml .= '</ol></nav></details>'
+            . '<script>if(matchMedia("(max-width:767px)").matches)document.currentScript.previousElementSibling.removeAttribute("open")</script>';
+    }
     ob_start();
     ?>
 <!DOCTYPE html>
@@ -310,34 +312,7 @@ function seo_render_article_page(array $a): string
 <?= $jsonld ?>
 
 </script>
-<style>
-.cn-article-featured{margin:0 0 28px}.cn-article-featured img,.cn-article-figure img{width:100%;height:auto;border-radius:16px;display:block}
-.cn-article-figure{margin:28px 0}.cn-article-figure figcaption{font-size:14px;color:#696867;margin-top:8px;text-align:center}
-.cn-article-dates{font-size:14px;color:#696867;margin:0 0 20px}
-/* Two columns: article ~70% · services CTA ~30%, the CTA stays in view while reading */
-.blog-details-content-wrapper.cn-article-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:48px;align-items:stretch}
-.cn-article-layout .blog-details-content-block,.cn-article-layout .blog-details-sidebar-block,.cn-article-layout .blog-details-top-content-block{max-width:none;width:auto}
-.cn-sidebar-sticky{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px;max-height:calc(100vh - 116px)}
-.cn-sidebar-cta{flex:none;margin-top:0;box-shadow:0 12px 32px rgba(11,28,30,.08)}
-.cn-toc{background:#fff;border:1px solid rgba(11,28,30,.1);border-radius:16px;padding:20px 20px 16px;display:flex;flex-direction:column;min-height:150px}
-.cn-toc-title{font-size:16px;font-weight:700;color:#0b1c1e;margin:0 0 10px}
-.cn-toc-list{list-style:none;margin:0;padding:0 4px 0 0;overflow-y:auto;counter-reset:toc}
-.cn-toc-list li{counter-increment:toc;margin:0}
-.cn-toc-list a{display:flex;gap:10px;padding:7px 10px;border-left:2px solid rgba(11,28,30,.1);font-size:14px;line-height:1.4;color:#2d3f52;text-decoration:none;transition:color .15s,border-color .15s,background .15s}
-.cn-toc-list a::before{content:counter(toc) ".";color:#8a96a3;font-weight:600;min-width:18px}
-.cn-toc-list a:hover,.cn-toc-list a.is-active{color:#1664BF;border-left-color:#1664BF;background:rgba(22,100,191,.05)}
-.cn-toc-mobile{display:none;margin:0 0 24px;border:1px solid rgba(11,28,30,.1);border-radius:14px;padding:14px 16px}
-.cn-toc-mobile summary{font-weight:700;cursor:pointer;color:#0b1c1e}
-.cn-toc-mobile .cn-toc-list{margin-top:10px}
-.cn-article-layout h2[id]{scroll-margin-top:100px}
-.cn-mobile-cta{display:none}
-.cn-sidebar-cta-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1664BF;margin:0}
-.cn-sidebar-cta .cn-blog-cta-banner-btn{white-space:normal}
-.cn-sidebar-cta-phone{display:block;text-align:center;font-size:15px;font-weight:700;color:#1664BF;text-decoration:none;padding:10px;border:1.5px solid rgba(22,100,191,.3);border-radius:10px}
-.cn-sidebar-cta-phone:hover{background:rgba(22,100,191,.06)}
-.cn-sidebar-cta-note{font-size:13px;color:#696867;margin:0;text-align:center}
-@media screen and (max-width:991px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.cn-mobile-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(11,28,30,.12);backdrop-filter:blur(8px)}.cn-mobile-cta a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}.cn-mobile-cta-main{flex:1 1 auto;min-width:0;background:#1664BF;color:#fff}.cn-mobile-cta-phone{flex:0 0 auto;color:#1664BF;border:1.5px solid rgba(22,100,191,.35);white-space:nowrap}.blog-details-content-wrapper.cn-article-layout{grid-template-columns:minmax(0,1fr);gap:32px}.cn-sidebar-sticky{position:static;max-height:none}.cn-toc{display:none}.cn-toc-mobile{display:block}}
-</style>
+<link href="/css/pages/blog-article.css?v=20261130-1" rel="stylesheet" type="text/css">
 </head>
 <body>
 <?= seo_tracking_snippet('body') ?>
@@ -369,16 +344,13 @@ function seo_render_article_page(array $a): string
             <figure class="cn-article-featured"><img src="<?= $e($img) ?>" alt="<?= $e($fi['alt'] ?? '') ?>" width="<?= (int) ($fi['width'] ?? 0) ?>" height="<?= (int) ($fi['height'] ?? 0) ?>" fetchpriority="high"></figure>
             <?php endif; ?>
             <p class="cn-article-dates">Publié le <time datetime="<?= $e($published) ?>"><?= $e(seo_ymd_to_fr(substr($published, 0, 10))) ?></time><?php if (substr($modified, 0, 10) !== substr($published, 0, 10)): ?> · Mis à jour le <time datetime="<?= $e($modified) ?>"><?= $e(seo_ymd_to_fr(substr($modified, 0, 10))) ?></time><?php endif; ?></p>
-            <?php if (count($toc) > 1): ?>
-            <details class="cn-toc-mobile"><summary>Sommaire</summary><?= $tocList() ?></details>
-            <?php endif; ?>
+            <?= $tocHtml ?>
             <div class="blog-details-top-content-block w-richtext">
 <?= $body ?>
 
             </div>
           </article>
-          <aside class="blog-details-sidebar-block" aria-label="Nos services et sommaire">
-            <div class="cn-sidebar-sticky">
+          <aside class="blog-details-sidebar-block" aria-label="Nos services">
             <div class="cn-blog-cta-banner cn-sidebar-cta">
               <p class="cn-sidebar-cta-eyebrow">Nos services</p>
               <p class="cn-blog-cta-title">Besoin d'un technicien ?</p>
@@ -392,13 +364,6 @@ function seo_render_article_page(array $a): string
               <a href="tel:+33652238164" class="cn-sidebar-cta-phone">+33 6 52 23 81 64</a>
               <p class="cn-sidebar-cta-note">Réponse rapide · Sans engagement</p>
             </div>
-            <?php if (count($toc) > 1): ?>
-            <nav class="cn-toc" aria-label="Sommaire">
-              <p class="cn-toc-title">Sommaire</p>
-              <?= $tocList() ?>
-            </nav>
-            <?php endif; ?>
-            </div>
           </aside>
         </div>
       </div>
@@ -411,14 +376,6 @@ function seo_render_article_page(array $a): string
   <a href="tel:+33652238164" class="cn-mobile-cta-phone">+33 6 52 23 81 64</a>
 </nav>
 <script type="module" src="/js/core/main.js?v=20261111-3"></script>
-<?php if (count($toc) > 1): ?>
-<script>
-(function(){var links=document.querySelectorAll('.cn-toc .cn-toc-list a');if(!links.length||!('IntersectionObserver'in window))return;
-var map={};links.forEach(function(l){map[decodeURIComponent(l.hash.slice(1))]=l});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('is-active')});var l=map[e.target.id];if(l){l.classList.add('is-active');var ol=l.closest('ol');if(ol.scrollHeight>ol.clientHeight){ol.scrollTop=l.offsetTop-ol.offsetTop-ol.clientHeight/2}}}})},{rootMargin:'-100px 0px -65% 0px'});
-Object.keys(map).forEach(function(id){var h=document.getElementById(id);if(h)io.observe(h)})})();
-</script>
-<?php endif; ?>
 </body>
 </html>
 <?php
