@@ -42,10 +42,14 @@ gtag('js', new Date());
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "HVACBusiness",
-   "@id": "https://climanova-energie.fr/#hvac",
+   "@type": [
+    "HVACBusiness",
+    "Plumber",
+    "Electrician"
+   ],
+   "@id": "https://climanova-energie.fr/#localbusiness",
    "name": "ClimaNova Énergie",
-   "description": "Entreprise de climatisation à Nice : installation, entretien et dépannage de climatisation réversible par des techniciens certifiés RGE QualiPAC.",
+   "description": "Entreprise multi-services à Nice : climatisation, chauffage et pompe à chaleur, plomberie, électricité et rénovation énergétique, par des techniciens certifiés RGE.",
    "url": "https://climanova-energie.fr/",
    "telephone": "+33652238164",
    "image": "https://climanova-energie.fr/images/climanova-service-01.jpg",
@@ -129,12 +133,6 @@ gtag('js', new Date());
      "name": "Hautes-Alpes"
     }
    ],
-   "knowsAbout": [
-    "Climatisation réversible",
-    "Pompe à chaleur air/air",
-    "Multi-split",
-    "Climatisation gainable"
-   ],
    "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "credentialCategory": "certification",
@@ -150,7 +148,7 @@ gtag('js', new Date());
    "url": "https://climanova-energie.fr/services/climatisation/",
    "inLanguage": "fr",
    "provider": {
-    "@id": "https://climanova-energie.fr/#hvac"
+    "@id": "https://climanova-energie.fr/#localbusiness"
    },
    "areaServed": [
     {

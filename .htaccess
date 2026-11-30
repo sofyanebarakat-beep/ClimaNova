@@ -44,6 +44,8 @@ RewriteRule ^innerpages/projects /projects/ [R=301,L]
 RewriteRule ^innerpages/?.*$ / [R=301,L]
 # /climatisation-nice/ was merged into the climatisation service page (one page per search intent).
 RewriteRule ^climatisation-nice(/.*)?$ /services/climatisation/ [R=301,L]
+# /services/renovation/ duplicated the rénovation énergétique page.
+RewriteRule ^services/renovation/?$ /services/renovation-energetique/ [R=301,L]
 # The old contact page only redirected with a meta refresh: make it a real 301.
 RewriteRule ^contact-us/?$ /demande-devis/ [R=301,L]
 
